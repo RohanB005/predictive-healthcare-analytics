@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Risk Prediction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h1 class="appname textclr">Heart Disease Risk Assessment</h1>
+  <main>
+    <section class="info-section">
+      <div class="info-desc">
+          <p class="textclr">Heart disease is a term for conditions affecting the heart and blood vessels, often caused by high blood pressure or cholesterol. Timely diagnosis can help manage risks and prevent severe complications.</p>
+          <p class="textclr">According to the World Health Organization, cardiovascular diseases are responsible for approximately 17.9 million deaths per year globally.</p>
+          <p class="textclr">This heart disease risk assessment helps predict early-stage heart disease in adults aged 20-90, based on various health metrics.</p>
+          <p class="textclr">The assessment is simple, takes just a few minutes to complete, and provides you with an instant prediction.</p>
+      </div>
+      <button class="start-btn" type="button" onclick="window.location.href='{{ url_for('heart_question') }}';">Start Assessment</button>
+    </section>
+    <section class="news-section">
+      <div>
+        <p class="news-sec-head textclr">Check out top health news</p>
+      </div>
+      <div id="news" class="news">
+        <a href="" id="news-link"><p id="news-title"></p></a>
+      </div> 
+    </section>
+  </main>
+  <footer>
+    <p>Healthy citizens are the greatest asset any country can have - Winston Churchill</p>
+  </footer>
+  <script type="text/javascript" src="{{ url_for('static', filename='script/script.js') }}"></script>
+</body>
+</html>

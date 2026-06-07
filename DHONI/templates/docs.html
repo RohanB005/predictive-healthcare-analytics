@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Consultation Assistant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2980b9;
+      --light-gray: #f5f7fa;
+      --dark-gray: #718093;
+      --success-color: #2ecc71;
+      --text-color: #2c3e50;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ecf0f1;
+      color: var(--text-color);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .chatbot-panel {
+      width: 100%;
+      max-width: 400px;
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .chatbot-header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .chatbot-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .chatbot-title i {
+      font-size: 24px;
+    }
+    
+    .chatbot-title h2 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .chatbot-controls i {
+      cursor: pointer;
+      font-size: 18px;
+      margin-left: 15px;
+      transition: color 0.2s;
+    }
+    
+    .chatbot-controls i:hover {
+      color: #e0e0e0;
+    }
+    
+    .chatbot-container {
+      height: 400px;
+      overflow-y: auto;
+      padding: 20px;
+      background-color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+    
+    .message {
+      margin-bottom: 15px;
+      max-width: 80%;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .message-content {
+      padding: 12px 15px;
+      border-radius: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      position: relative;
+      word-wrap: break-word;
+    }
+    
+    .user-message {
+      margin-left: auto;
+    }
+    
+    .user-message .message-content {
+      background-color: var(--primary-color);
+      color: white;
+      border-bottom-right-radius: 5px;
+    }
+    
+    .bot-message {
+      margin-right: auto;
+      display: flex;
+    }
+    
+    .bot-avatar {
+      width: 35px;
+      height: 35px;
+      background-color: var(--secondary-color);
+      border-radius: 50%;
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    
+    .bot-message .message-content {
+      background-color: white;
+      color: var(--text-color);
+      border-bottom-left-radius: 5px;
+      border: 1px solid #e6e6e6;
+    }
+    
+    .timestamp {
+      font-size: 11px;
+      color: #a0a0a0;
+      margin-top: 5px;
+      text-align: right;
+    }
+    
+    .chatbot-footer {
+      padding: 15px;
+      border-top: 1px solid #e6e6e6;
+      background-color: white;
+    }
+    
+    .input-container {
+      display: flex;
+      align-items: center;
+    }
+    
+    .input-container input {
+      flex: 1;
+      padding: 12px 15px;
+      border: 1px solid #dcdde1;
+      border-radius: 24px;
+      outline: none;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+    
+    .input-container input:focus {
+      border-color: var(--primary-color);
+    }
+    
+    .input-container button {
+      background-color: var(--success-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      margin-left: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .input-container button:hover {
+      background-color: #27ae60;
+      transform: scale(1.05);
+    }
+    
+    .typing-indicator {
+      display: flex;
+      padding: 10px;
+      margin-bottom: 15px;
+      margin-right: auto;
+    }
+    
+    .typing-indicator span {
+      height: 8px;
+      width: 8px;
+      background-color: var(--dark-gray);
+      border-radius: 50%;
+      display: inline-block;
+      margin: 0 2px;
+      opacity: 0.4;
+    }
+    
+    .typing-indicator span:nth-child(1) {
+      animation: typing 1s infinite;
+    }
+    
+    .typing-indicator span:nth-child(2) {
+      animation: typing 1s infinite 0.2s;
+    }
+    
+    .typing-indicator span:nth-child(3) {
+      animation: typing 1s infinite 0.4s;
+    }
+    
+    @keyframes typing {
+      0% { opacity: 0.4; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-5px); }
+      100% { opacity: 0.4; transform: translateY(0); }
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .chatbot-branding {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 12px;
+      color: var(--dark-gray);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .chatbot-panel {
+        height: 100vh;
+        max-width: 100%;
+        border-radius: 0;
+      }
+      
+      .chatbot-container {
+        flex: 1;
+      }
+      
+      .message {
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chatbot-panel">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <i class="fas fa-user-md"></i>
+        <h2>Medical Assistant</h2>
+      </div>
+      <div class="chatbot-controls">
+        <i class="fas fa-volume-mute" id="toggle-sound" title="Toggle sound"></i>
+        <i class="fas fa-times" id="close-chat" title="Close chat"></i>
+      </div>
+    </div>
+    
+    <div class="chatbot-container" id="chat-container">
+      <!-- Messages will be added here -->
+    </div>
+    
+    <div id="typing-indicator" class="typing-indicator hidden">
+      <div class="bot-avatar">
+        <i class="fas fa-robot"></i>
+      </div>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    
+    <div class="chatbot-footer">
+      <div class="input-container">
+        <input type="text" id="user-input" placeholder="Type your medical question..." />
+        <button onclick="sendMessage()" id="send-button">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="chatbot-branding">
+    Powered by MedConsult AI © 2025
+  </div>
+
+  <script>
+    function getCurrentTime() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function sendMessage() {
+      var userInput = document.getElementById('user-input').value.trim();
+      
+      if (userInput !== '') {
+        appendUserMessage(userInput);
+        showTypingIndicator();
+        generateBotReply(userInput);
+        document.getElementById('user-input').value = '';
+      }
+    }
+
+    function appendUserMessage(message) {
+      var chatContainer = document.getElementById('chat-container');
+      var messageElement = document.createElement('div');
+      messageElement.classList.add('message', 'user-message');
+      
+      var currentTime = getCurrentTime();
+      
+      messageElement.innerHTML = `
+        <div class="message-content">${message}</div>
+        <div class="timestamp">${currentTime}</div>
+      `;
+      
+      chatContainer.appendChild(messageElement);
+      scrollToBottom();
+    }
+
+    function appendBotMessage(message) {
+      hideTypingIndicator();
+      
+      var chatContainer = document.getElementById('chat-container');
+      var messageElement = document.createElement('div');
+      messageElement.classList.add('message', 'bot-message');
+      
+      var currentTime = getCurrentTime();
+      
+      messageElement.innerHTML = `
+        <div class="bot-avatar">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div>
+          <div class="message-content">${message}</div>
+          <div class="timestamp">${currentTime}</div>
+        </div>
+      `;
+      
+      chatContainer.appendChild(messageElement);
+      scrollToBottom();
+    }
+
+    function showTypingIndicator() {
+      var typingIndicator = document.getElementById('typing-indicator');
+      typingIndicator.classList.remove('hidden');
+      scrollToBottom();
+    }
+
+    function hideTypingIndicator() {
+      var typingIndicator = document.getElementById('typing-indicator');
+      typingIndicator.classList.add('hidden');
+    }
+
+    function scrollToBottom() {
+      var chatContainer = document.getElementById('chat-container');
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function generateBotReply(userInput) {
+      // Convert input to lowercase for easier matching
+      const input = userInput.toLowerCase();
+      
+      // Adding a realistic delay to make the interaction feel more natural
+      setTimeout(() => {
+        // Define common questions and their answers
+        if (input.includes('hello') || input.includes('hi') || input.includes('hey')) {
+          appendBotMessage("Hello! I'm your medical assistant. How can I help you today?");
+        } 
+        else if (input.includes('how are you')) {
+          appendBotMessage("I'm here and ready to assist with your medical questions. What can I help you with today?");
+        }
+        else if (input.includes('appointment') || input.includes('book') || input.includes('schedule')) {
+          appendBotMessage("To book an appointment with one of our specialists, please provide your preferred date and time, and I'll check availability for you. Alternatively, you can call our reception at (123) 456-7890.");
+        }
+        else if (input.includes('doctor') || input.includes('physician') || input.includes('specialist')) {
+          appendBotMessage("Our clinic has several highly qualified specialists. Could you specify what type of medical concern you have so I can recommend the most appropriate doctor?");
+        }
+        else if (input.includes('time') || input.includes('hours') || input.includes('open')) {
+          appendBotMessage("Our clinic is open Monday to Friday from 8:00 AM to 6:00 PM, and Saturday from 9:00 AM to 2:00 PM. We're closed on Sundays and public holidays.");
+        }
+        else if (input.includes('emergency')) {
+          appendBotMessage("If you're experiencing a medical emergency, please call 911 immediately or go to your nearest emergency room. For urgent but non-life-threatening issues, our urgent care center is available 7 days a week from 7:00 AM to 9:00 PM.");
+        }
+        else if (input.includes('insurance') || input.includes('coverage')) {
+          appendBotMessage("We accept most major insurance plans including Blue Cross, Aetna, Cigna, and Medicare. For specific questions about your coverage, please provide your insurance provider and I can give you more detailed information.");
+        }
+        else if (input.includes('location') || input.includes('address') || input.includes('where')) {
+          appendBotMessage("Our main clinic is located at 123 Medical Center Drive, Suite 100, Anytown, USA. We also have satellite offices in Downtown (45 Main St) and Westside (789 Health Blvd). Would you like directions to any of these locations?");
+        }
+        else if (input.includes('cancel') || input.includes('reschedule')) {
+          appendBotMessage("To cancel or reschedule your appointment, please provide your name and the date of your appointment. We request at least 24 hours notice for any changes to avoid a cancellation fee.");
+        }
+        else if (input.includes('services') || input.includes('treatments')) {
+          appendBotMessage("We offer comprehensive medical services including primary care, specialty consultations, preventive care, diagnostic testing, chronic disease management, and minor surgical procedures. Is there a specific service you'd like to learn more about?");
+        }
+        else if (input.includes('covid') || input.includes('coronavirus') || input.includes('vaccine')) {
+          appendBotMessage("We follow all CDC guidelines regarding COVID-19. We offer testing and vaccination services. Currently, masks are optional but recommended for high-risk patients. Would you like to schedule a COVID test or vaccination appointment?");
+        }
+        else if (input.includes('results') || input.includes('test') || input.includes('lab')) {
+          appendBotMessage("Lab results are typically available within 2-3 business days. Once ready, they'll be uploaded to your patient portal and your doctor will contact you to discuss any significant findings. Would you like me to check the status of your specific test results?");
+        }
+        else if (input.includes('payment') || input.includes('bill') || input.includes('cost')) {
+          appendBotMessage("We accept various payment methods including credit cards, checks, and cash. For billing questions or to set up a payment plan, please contact our billing department at billing@medconsult.com or call (123) 456-7899.");
+        }
+        else if (input.includes('thanks') || input.includes('thank you')) {
+          appendBotMessage("You're welcome! I'm happy to help. Is there anything else I can assist you with regarding your healthcare needs?");
+        }
+        else if (input.includes('bye') || input.includes('goodbye')) {
+          appendBotMessage("Thank you for contacting our medical assistance service. Stay healthy, and feel free to reach out anytime you have health-related questions!");
+        }
+        else {
+          // Handle unknown queries
+          appendBotMessage("I'd like to help you with your question. To better assist you, could you provide more details about your medical concern? Alternatively, you can ask about our doctors, services, appointment availability, or clinic locations.");
+        }
+      }, 1500); // Realistic delay to simulate thinking/typing
+    }
+
+    // Add event listener for Enter key
+    document.getElementById('user-input').addEventListener('keypress', function(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    // Close button functionality
+    document.getElementById('close-chat').addEventListener('click', function() {
+      if (confirm('Are you sure you want to end this chat session?')) {
+        appendBotMessage("Thank you for using our medical assistance service. This chat session has ended. Refresh the page to start a new conversation.");
+        document.getElementById('user-input').disabled = true;
+        document.getElementById('send-button').disabled = true;
+      }
+    });
+
+    // Sound toggle functionality
+    let soundEnabled = false;
+    document.getElementById('toggle-sound').addEventListener('click', function() {
+      soundEnabled = !soundEnabled;
+      this.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+      alert(soundEnabled ? 'Sound notifications enabled' : 'Sound notifications disabled');
+    });
+
+    // Initial greeting when the page loads
+    window.onload = function() {
+      setTimeout(() => {
+        appendBotMessage("Welcome to our Medical Consultation Service! I'm your virtual health assistant. How can I help with your healthcare needs today?");
+      }, 500);
+    };
+  </script>
+</body>
+</html>

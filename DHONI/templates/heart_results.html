@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        .result {
+            font-size: 24px;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .high-risk {
+            background-color: #dc3545;
+            color: white;
+        }
+        .low-risk {
+            background-color: #28a745;
+            color: white;
+        }
+        .explanation-container {
+            margin: 30px auto;
+            max-width: 800px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .hidden {
+            display: none;
+        }
+        .explanation-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .feature-list {
+            width: 100%;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .feature-name {
+            flex: 1;
+        }
+        .feature-bar-container {
+            flex: 2;
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        .feature-bar {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+        .positive {
+            background-color: #28a745;
+            margin-left: 50%;
+        }
+        .negative {
+            background-color: #dc3545;
+            margin-left: 0;
+            right: 50%;
+            position: absolute;
+            direction: rtl;
+        }
+        .feature-value {
+            width: 80px;
+            text-align: right;
+            padding-left: 10px;
+        }
+        .actions {
+            margin-top: 30px;
+        }
+        .actions a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .actions a:hover {
+            background-color: #0056b3;
+        }
+        .probability {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .explanation-image {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .error {
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .toggle-btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .toggle-btn:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+<body>
+    <h2>Heart Disease Prediction Result</h2>
+    
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% elif prediction %}
+        <p class="result {% if prediction == 'Positive' %}high-risk{% else %}low-risk{% endif %}">
+            {{ "High Risk of Heart Disease" if prediction == "Positive" else "Low Risk of Heart Disease" }}
+        </p>
+        
+        {% if probability %}
+            <p class="probability">Confidence: {{ probability }}</p>
+        {% endif %}
+        
+        <!-- Toggle button for LIME explanation -->
+        {% if explanation_image %}
+            <button id="toggleExplanation" class="toggle-btn">Show Feature Importance</button>
+            
+            <!-- Display LIME Explanation (initially hidden) -->
+            <div id="explanationContainer" class="explanation-container hidden">
+                <h3>Feature Importance</h3>
+                <img src="{{ url_for('static', filename=explanation_image) }}" alt="Feature Importance" class="explanation-image">
+                
+                {% if feature_importances %}
+                    <div class="feature-list">
+                        {% for feature, weight in feature_importances %}
+                            <div class="feature-item">
+                                <div class="feature-name">{{ feature }}</div>
+                                <div class="feature-bar-container">
+                                    {% if weight > 0 %}
+                                        <div class="feature-bar positive" style="width: {{ (weight * 50)|abs }}%"></div>
+                                    {% else %}
+                                        <div class="feature-bar negative" style="width: {{ (weight * 50)|abs }}%"></div>
+                                    {% endif %}
+                                </div>
+                                <div class="feature-value">{{ weight|round(3) }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <p>
+                    <strong>How to interpret:</strong> Green bars indicate factors that increase the likelihood of the predicted outcome, 
+                    while red bars indicate factors that decrease it. Longer bars represent stronger influences.
+                </p>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="error">No prediction was made. Please try again.</div>
+    {% endif %}
+    
+    <div class="actions">
+        <a href="/heart_question" id="tryAgainBtn">Try Another Prediction</a>
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+
+    <script>
+        // Add toggle functionality for the explanation
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('toggleExplanation');
+            const explanationContainer = document.getElementById('explanationContainer');
+            const tryAgainBtn = document.getElementById('tryAgainBtn');
+            
+            // Toggle explanation visibility
+            if (toggleBtn && explanationContainer) {
+                toggleBtn.addEventListener('click', function() {
+                    // Toggle visibility
+                    if (explanationContainer.classList.contains('hidden')) {
+                        explanationContainer.classList.remove('hidden');
+                        toggleBtn.textContent = 'Hide Feature Importance';
+                    } else {
+                        explanationContainer.classList.add('hidden');
+                        toggleBtn.textContent = 'Show Feature Importance';
+                    }
+                });
+            }
+            
+            // Try Again button functionality
+            if (tryAgainBtn) {
+                tryAgainBtn.addEventListener('click', function(event) {
+                    // This will handle the link navigation
+                    // If you want additional functionality before navigation:
+                    console.log('Try Another Prediction button clicked');
+                    
+                    // If you want to reset any form data or cookies, you could do it here
+                    // For example:
+                    // localStorage.removeItem('previousHeartDiseaseData');
+                    
+                    // The default link behavior will then redirect to the URL
+                });
+            }
+        });
+    </script>
+</body>
+</html>

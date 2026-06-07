@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <!-- Make it compatible with mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Diabetes Risk Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .hidden {
+            display: none;
+        }
+        .toggle-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        .toggle-btn:hover {
+            background-color: #45a049;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 15px 0;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+        .mt-3 {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body class="result-body">
+    <main class="result-main">
+        {% if prediction == "Positive" %}
+            <p class="danger">You have a high risk of type-2 diabetes. See a doctor immediately!</p>
+            <p class="resources">Check out these resources to learn more about diabetes:</p>
+            <ul>
+                <li><a href="https://canohealth.com/news/blog/the-difference-between-type-1-and-type-2-diabetes/#:~:text=Type%201%20diabetes%20is%20caused,to%20lower%20the%20blood%20sugars.">
+                    Difference between type-1 and type-2 diabetes</a></li>
+                <li><a href="https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes">Managing diabetes</a></li>
+                <li><a href="https://www.webmd.com/diabetes/diabetes-lifestyle-tips">Lifestyle changes to help control your diabetes</a></li>
+            </ul>
+        {% elif prediction == "Negative" %}
+            <p class="out-of-danger">You have no risk of diabetes. Keep up the healthy habits!</p>
+            <p class="resources">These resources might help you keep diabetes away:</p>
+            <ul>
+                <li><a href="https://www.mayoclinic.org/diseases-conditions/type-2-diabetes/in-depth/diabetes-prevention/art-20047639">Diabetes prevention</a></li>
+                <li><a href="https://www.healthline.com/nutrition/prevent-diabetes">11 Ways to Prevent Type 2 Diabetes</a></li>
+            </ul>
+        {% endif %}
+        
+        <!-- Toggle button for LIME explanation -->
+        {% if explanation_image %}
+            <button id="toggleExplanation" class="toggle-btn">Show Feature Importance</button>
+            
+            <!-- Display LIME Explanation (initially hidden) -->
+            <div id="explanationContainer" class="explanation-container hidden">
+                <h3>Feature Importance</h3>
+                <img src="{{ url_for('static', filename=explanation_image) }}" alt="Feature Importance" class="img-fluid">
+                <p>
+                    <strong>How to interpret:</strong> Green bars indicate factors that increase the likelihood of the predicted outcome, 
+                    while red bars indicate factors that decrease it. Longer bars represent stronger influences.
+                </p>
+            </div>
+        {% endif %}
+        
+        <a href="{{ url_for('diabetes') }}" id="tryAgainBtn" class="btn btn-primary mt-3">Try Again</a>
+        <a href="/dashboard">Back to Dashboard</a>
+    </main>
+
+    <script>
+        // Add toggle functionality for the explanation
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('toggleExplanation');
+            const explanationContainer = document.getElementById('explanationContainer');
+            const tryAgainBtn = document.getElementById('tryAgainBtn');
+            
+            // Toggle explanation visibility
+            if (toggleBtn && explanationContainer) {
+                toggleBtn.addEventListener('click', function() {
+                    // Toggle visibility
+                    if (explanationContainer.classList.contains('hidden')) {
+                        explanationContainer.classList.remove('hidden');
+                        toggleBtn.textContent = 'Hide Feature Importance';
+                    } else {
+                        explanationContainer.classList.add('hidden');
+                        toggleBtn.textContent = 'Show Feature Importance';
+                    }
+                });
+            }
+            
+            // Try Again button functionality
+            if (tryAgainBtn) {
+                tryAgainBtn.addEventListener('click', function(event) {
+                    // This will handle the link navigation
+                    // If you want additional functionality before navigation:
+                    console.log('Try Again button clicked');
+                    
+                    // If you want to reset any form data or cookies, you could do it here
+                    // For example:
+                    // localStorage.removeItem('previousDiabetesData');
+                    
+                    // The default link behavior will then redirect to the URL
+                });
+            }
+        });
+    </script>
+</body>
+</html>

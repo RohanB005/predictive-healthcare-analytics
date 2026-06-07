@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>PREDICTIVE HEALTHCARE | Patient Help</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.0.8/js/all.js"></script>
+    <style>
+        body {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+            color: #2c3e50;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: #fff !important;
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3498db !important;
+        }
+
+        .navbar-dark .navbar-nav .nav-link {
+            color: #2c3e50 !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-dark .navbar-nav .nav-link:hover {
+            color: #3498db !important;
+        }
+
+        .navbar-dark .navbar-nav .active > .nav-link {
+            color: #3498db !important;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .page-header {
+            background-color: #3498db;
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .help-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3498db;
+        }
+
+        .help-card h3 {
+            color: #3498db;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .help-icon {
+            background-color: #e3f2fd;
+            color: #3498db;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .help-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-box {
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .btn-help {
+            background-color: #3498db;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 0.5rem;
+        }
+
+        .btn-help:hover {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        .search-bar {
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            border-radius: 50px;
+            padding-left: 1rem;
+        }
+
+        .search-btn {
+            border-radius: 0 50px 50px 0;
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">PREDICTIVE HEALTHCARE</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home mr-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about"><i class="fas fa-info-circle mr-1"></i> About Us</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/help"><i class="fas fa-question-circle mr-1"></i> Help</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="fas fa-sign-in-alt mr-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signup"><i class="fas fa-user-plus mr-1"></i> Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center">Patient Help Center</h1>
+            <p class="text-center mb-0">Find answers to your questions about our services and how to use them</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="search-bar input-group">
+                    <input type="text" class="form-control search-input" placeholder="What can we help you with?">
+                    <div class="input-group-append">
+                        <button class="btn search-btn" type="button">
+                            <i class="fas fa-search text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-title">
+                        <div class="help-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>How to Create Your Patient Account</h3>
+                    </div>
+                    <ol>
+                        <li>Click on the "Sign Up" button in the top menu</li>
+                        <li>Fill in your personal information (name, date of birth, contact details)</li>
+                        <li>Create a secure password (at least 8 characters with numbers and special characters)</li>
+                        <li>Verify your email address by clicking the link sent to your inbox</li>
+                        <li>Complete your health profile with your medical history and current medications</li>
+                    </ol>
+                    <p><strong>Note:</strong> Your information is protected under HIPAA guidelines and will only be shared with your healthcare providers.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-title">
+                        <div class="help-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Understanding Your Risk Assessment Results</h3>
+                    </div>
+                    <p>After your healthcare provider completes your assessment, you'll receive:</p>
+                    <ul>
+                        <li><strong>Risk Score:</strong> A number between 1-100 indicating your risk level for specific conditions</li>
+                        <li><strong>Color Indicators:</strong> Green (low risk), Yellow (moderate risk), Red (high risk)</li>
+                        <li><strong>Contributing Factors:</strong> Specific health factors that contribute to your risk</li>
+                        <li><strong>Recommended Actions:</strong> Personalized steps to help reduce your risk</li>
+                    </ul>
+                    <p>If you have questions about your results, please schedule a follow-up appointment with your healthcare provider.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-title">
+                        <div class="help-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Scheduling an Appointment</h3>
+                    </div>
+                    <p>To schedule a risk assessment or follow-up appointment:</p>
+                    <ol>
+                        <li>Log in to your patient account</li>
+                        <li>Click on "Schedule Appointment" in your dashboard</li>
+                        <li>Select your preferred healthcare provider from the list</li>
+                        <li>Choose an available date and time</li>
+                        <li>Indicate the reason for your visit</li>
+                        <li>Click "Confirm Appointment"</li>
+                    </ol>
+                    <p>You'll receive an email confirmation and a reminder 24 hours before your appointment.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-title">
+                        <div class="help-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Privacy and Security</h3>
+                    </div>
+                    <p>We take your privacy seriously. Here's how we protect your information:</p>
+                    <ul>
+                        <li>All data is encrypted using industry-standard protocols</li>
+                        <li>We comply with HIPAA regulations and other healthcare privacy laws</li>
+                        <li>Your information is never sold to third parties</li>
+                        <li>You control who has access to your health records</li>
+                    </ul>
+                    <p>To manage your privacy settings, log in to your account and go to "Privacy Settings" in your profile.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-title">
+                        <div class="help-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Using Our Mobile App</h3>
+                    </div>
+                    <p>Our mobile app makes it easy to manage your healthcare on the go:</p>
+                    <ul>
+                        <li>Download from the App Store or Google Play Store</li>
+                        <li>Log in with the same credentials as your web account</li>
+                        <li>View your risk assessments and health records</li>
+                        <li>Schedule appointments and set medication reminders</li>
+                        <li>Message your healthcare provider securely</li>
+                        <li>Track health metrics like blood pressure, weight, and activity</li>
+                    </ul>
+                </div>
+
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Still Need Help?</h3>
+                    <p>Our patient support team is available Monday-Friday, 8am-6pm</p>
+                    <p><i class="fas fa-phone mr-2"></i> Call us: (800) 123-4567</p>
+                    <p><i class="fas fa-envelope mr-2"></i> Email: patientsupport@predictivehealthcare.com</p>
+                    <a href="#" class="btn btn-help"><i class="fas fa-comment-dots mr-2"></i> Live Chat</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Simple search functionality
+            $(".search-btn").click(function() {
+                let searchTerm = $(".search-input").val().toLowerCase();
+                $(".help-card").each(function() {
+                    if ($(this).text().toLowerCase().includes(searchTerm)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+                
+                if ($(".help-card:visible").length === 0) {
+                    $(".col-md-8").append('<div class="alert alert-info mt-3">No results found. Please try different keywords or contact our support team.</div>');
+                } else {
+                    $(".alert").remove();
+                }
+            });
+            
+            // Reset search when input is cleared
+            $(".search-input").on("input", function() {
+                if ($(this).val() === "") {
+                    $(".help-card").show();
+                    $(".alert").remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+/* General Body Styling with Enhanced Background */
+body {
+  background: url('{{ url_for('static', filename='/static/login_bg.jpg') }}') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Poppins', sans-serif;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  color: #333;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated Background Overlay */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(125deg, rgba(255,105,180,0.2), rgba(111,66,193,0.2), rgba(74,144,226,0.2), rgba(46,204,113,0.2));
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  z-index: -1;
+}
+
+/* Floating Particles for Login Theme */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: floatingParticles 60s linear infinite;
+  z-index: -1;
+}
+
+/* Form Styling with Enhanced Animation and Colors */
+.form-signin {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.2), 
+    0 0 30px rgba(74, 144, 226, 0.3),
+    inset 0 2px 10px rgba(255, 255, 255, 0.8);
+  animation: formEntrance 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Form Highlight Effect */
+.form-signin::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: rotate(45deg);
+  animation: formShine 10s linear infinite;
+}
+
+.form-signin:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.25), 
+    0 0 50px rgba(74, 144, 226, 0.4),
+    inset 0 2px 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Header Styling with Animation */
+.form-signin-heading {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  background: linear-gradient(45deg, #FF1493, #8E54E9, #4776E6, #11998e);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 30px;
+  animation: textGradient 8s ease infinite;
+  text-shadow: 0 0 15px rgba(74, 144, 226, 0.15);
+  position: relative;
+}
+
+/* Animated Welcome Text */
+.form-signin::after {
+  content: "Welcome Back!";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4A90E2;
+  opacity: 0.7;
+  animation: welcomePulse 2s ease-in-out infinite;
+}
+
+/* Login Icon */
+.form-signin-heading::before {
+  content: "🔐";
+  display: block;
+  font-size: 40px;
+  margin-bottom: 10px;
+  animation: lockBounce 2s ease infinite;
+}
+
+/* Inputs Styling with Animation */
+.form-control {
+  border-radius: 30px;
+  padding: 18px 20px;
+  margin-bottom: 25px;
+  border: 2px solid transparent;
+  background: rgba(240, 240, 240, 0.8);
+  font-size: 16px;
+  transition: all 0.4s ease;
+  transform-origin: left;
+  box-shadow: 
+    inset 0 2px 5px rgba(0, 0, 0, 0.05),
+    0 0 0 rgba(74, 144, 226, 0);
+  animation: inputSlideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+  animation-fill-mode: both;
+  position: relative;
+}
+
+/* Username Input Icon */
+.form-control[type="text"]::before,
+.form-control[name="username"]::before {
+  content: "👤";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Password Input Icon */
+.form-control[type="password"]::before,
+.form-control[name="password"]::before {
+  content: "🔒";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.form-control:nth-of-type(1) {
+  animation-delay: 0.3s;
+}
+
+.form-control:nth-of-type(2) {
+  animation-delay: 0.5s;
+}
+
+.form-control:nth-of-type(3) {
+  animation-delay: 0.7s;
+}
+
+/* Focus State with Enhanced Animation */
+.form-control:focus {
+  border-color: #4A90E2;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 0 15px rgba(74, 144, 226, 0.5), 
+    inset 0 2px 5px rgba(0, 0, 0, 0);
+  outline: none;
+  transform: scale(1.03);
+  padding-left: 25px;
+}
+
+/* Placeholder Animation */
+.form-control::placeholder {
+  transition: all 0.3s ease;
+  color: #888;
+}
+
+.form-control:focus::placeholder {
+  opacity: 0.6;
+  transform: translateX(10px);
+}
+
+/* Button Styling with Enhanced Effects */
+.btn-primary {
+  background: linear-gradient(45deg, #FF1493, #8E54E9, #4776E6, #11998e);
+  background-size: 300% 300%;
+  border: none;
+  padding: 15px 35px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 40px;
+  transition: all 0.5s ease;
+  animation: 
+    buttonFadeIn 1s ease-out 1s backwards, 
+    textGradient 8s ease infinite,
+    pulse 2s infinite;
+  box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+/* Login Text Animation on Button */
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary::before {
+  content: "LOGIN";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #11998e, #4776E6, #8E54E9, #FF1493);
+  background-size: 300% 300%;
+  animation: textGradient 8s ease infinite reverse;
+  border-radius: 40px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Button Hover Effect with Enhanced Animation */
+.btn-primary:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(53, 122, 189, 0.6);
+  letter-spacing: 2px;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 5px 15px rgba(53, 122, 189, 0.5);
+}
+
+/* Button Click Effect */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1);
+  animation: ripple 1.2s infinite;
+}
+
+/* Remember Me Checkbox Styling */
+.checkbox {
+  margin: 15px 0;
+  animation: fadeInUp 0.8s ease-out 1.2s backwards;
+  position: relative;
+}
+
+.checkbox label {
+  cursor: pointer;
+  position: relative;
+  padding-left: 25px;
+  transition: all 0.3s ease;
+}
+
+.checkbox label:hover {
+  color: #4A90E2;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.checkbox input:checked + label::before {
+  background: #4A90E2;
+  border-color: #4A90E2;
+}
+
+.checkbox label::after {
+  content: '✓';
+  position: absolute;
+  left: 4px;
+  top: -1px;
+  color: white;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.checkbox input:checked + label::after {
+  opacity: 1;
+}
+
+/* Additional Text Styling with Animation */
+p {
+  text-align: center;
+  color: #666;
+  margin-top: 25px;
+  animation: fadeInUp 0.8s ease-out 1.4s backwards;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+a {
+  color: #FF1493;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  position: relative;
+  font-weight: 600;
+  padding: 0 5px;
+}
+
+a:hover {
+  color: #8E54E9;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background: linear-gradient(to right, #FF1493, #8E54E9);
+  transition: width 0.4s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Social Login Buttons */
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  animation: fadeInUp 0.8s ease-out 1.6s backwards;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  color: white;
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.social-btn:hover {
+  transform: translateY(-5px);
+}
+
+.facebook {
+  background: #3b5998;
+  box-shadow: 0 5px 10px rgba(59, 89, 152, 0.4);
+}
+
+.google {
+  background: #db4437;
+  box-shadow: 0 5px 10px rgba(219, 68, 55, 0.4);
+}
+
+.twitter {
+  background: #1da1f2;
+  box-shadow: 0 5px 10px rgba(29, 161, 242, 0.4);
+}
+
+/* Enhanced Animations */
+@keyframes formEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.8) rotateX(20deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+  }
+}
+
+@keyframes inputSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes buttonFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(74, 144, 226, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 144, 226, 0);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(100);
+    opacity: 0;
+  }
+}
+
+@keyframes textGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes formShine {
+  0% {
+    left: -100%;
+  }
+  20%, 100% {
+    left: 100%;
+  }
+}
+
+@keyframes floatingParticles {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
+  }
+}
+
+@keyframes lockBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes welcomePulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .form-signin {
+    padding: 25px;
+    max-width: 90%;
+  }
+  
+  .form-signin-heading {
+    font-size: 28px;
+  }
+  
+  .btn-primary {
+    padding: 12px 25px;
+    font-size: 16px;
+  }
+}

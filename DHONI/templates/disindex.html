@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>PREDICTIVE HEALTHCARE | Disease Index</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --border-radius: 8px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background-color: #f9f9f9;
+            line-height: 1.6;
+            padding-top: 56px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.98) 0%, rgba(52, 152, 219, 0.98) 100%) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 8px 15px !important;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            background-color: var(--secondary);
+        }
+        
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.9) 0%, rgba(46, 204, 113, 0.9) 100%), url('/api/placeholder/1600/400') no-repeat center center/cover;
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .page-header:before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(rgba(255, 255, 255, 0.1) 8%, transparent 8%);
+            background-position: 0 0;
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+        
+        /* Disease Cards */
+        .disease-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .disease-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .disease-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .disease-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .disease-icon {
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .disease-content {
+            padding: 30px;
+        }
+        
+        .disease-image {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .disease-image img {
+            max-width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .disease-card:hover .disease-image img {
+            transform: scale(1.05);
+        }
+        
+        .disease-description {
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: #555;
+        }
+        
+        .symptom-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .symptom-title i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .symptom-list {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px 25px;
+        }
+        
+        .symptom-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .symptom-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .symptom-list li:before {
+            content: "\f058";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Disease-specific styling */
+        .diabetes .disease-icon {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+        
+        .heart .disease-icon {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .liver .disease-icon {
+            background: linear-gradient(135deg, #f39c12 0%, #d35400 100%);
+        }
+        
+        /* Quick Nav */
+        .quick-nav {
+            position: sticky;
+            top: 80px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .quick-nav h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+        
+        .quick-nav-item {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-decoration: none !important;
+        }
+        
+        .quick-nav-item:hover {
+            background-color: #f8f9fa;
+            color: var(--primary);
+            padding-left: 20px;
+        }
+        
+        .quick-nav-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .quick-nav-item.diabetes i {
+            color: #3498db;
+        }
+        
+        .quick-nav-item.heart i {
+            color: #e74c3c;
+        }
+        
+        .quick-nav-item.liver i {
+            color: #f39c12;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0 20px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 991px) {
+            .quick-nav {
+                position: relative;
+                top: 0;
+                margin-top: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .disease-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><b>PREDICTIVE HEALTHCARE</b></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Get Started</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/disindex">Disease Index</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/diabetes">Diabetes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/heart">Heart Disease</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header" data-aos="fade-up">
+        <div class="container">
+            <h1>Comprehensive Disease Index</h1>
+            <p>Explore our detailed database of diseases that PREDICTIVE HEALTHCARE can assess, including symptoms, causes, and health impacts. Knowledge is the first step toward prevention.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <!-- Diabetes Card -->
+                <div id="diabetes" class="disease-card diabetes" data-aos="fade-up" data-aos-delay="100">
+                    <div class="disease-header">
+                        <h2>
+                            <div class="disease-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            Diabetes
+                        </h2>
+                    </div>
+                    <div class="disease-content">
+                        <div class="disease-image">
+                            <img src="static/img/diabetes.png" alt="Diabetes Illustration">
+                        </div>
+                        <div class="disease-description">
+                            <p>Diabetes is a chronic disease that occurs when your blood glucose (blood sugar) is too high. Blood glucose is your main source of energy and comes from the food you eat. Insulin, a hormone made by the pancreas, helps glucose from food get into your cells to be used for energy.</p>
+                            <p>Sometimes your body doesn't make enough—or any—insulin or doesn't use insulin well. Glucose then stays in your blood and doesn't reach your cells, which can lead to serious health complications if left untreated.</p>
+                        </div>
+                        
+                        <h3 class="symptom-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Health Complications
+                        </h3>
+                        <p>Over time, high blood glucose leads to various health problems that affect multiple systems in the body:</p>
+                        <ul class="symptom-list">
+                            <li>Heart disease and increased risk of stroke</li>
+                            <li>Kidney disease potentially leading to kidney failure</li>
+                            <li>Eye problems including retinopathy and vision loss</li>
+                            <li>Dental disease affecting gums and teeth</li>
+                            <li>Nerve damage (neuropathy) causing pain and numbness</li>
+                            <li>Foot problems including ulcers and poor circulation</li>
+                            <li>Skin conditions and slower wound healing</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <a href="/diabetes" class="btn btn-primary">Check Diabetes Risk Assessment <i class="fas fa-arrow-right ml-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Heart Disease Card -->
+                <div id="heart" class="disease-card heart" data-aos="fade-up" data-aos-delay="200">
+                    <div class="disease-header">
+                        <h2>
+                            <div class="disease-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            Heart Disease
+                        </h2>
+                    </div>
+                    <div class="disease-content">
+                        <div class="disease-image">
+                            <img src="static/img/heart.png" alt="Heart Disease Illustration">
+                        </div>
+                        <div class="disease-description">
+                            <h3>Overview</h3>
+                            <p>Heart disease describes a range of conditions affecting your heart. Diseases under the heart disease umbrella include blood vessel diseases, such as coronary artery disease; heart rhythm problems (arrhythmias); and heart defects you're born with (congenital heart defects), among others.</p>
+                            <p>The term "heart disease" is often used interchangeably with "cardiovascular disease." Cardiovascular disease generally refers to conditions involving narrowed or blocked blood vessels that can lead to a heart attack, chest pain (angina), or stroke. Other heart conditions affecting the heart's muscle, valves, or rhythm are also considered forms of heart disease.</p>
+                            <p>Many forms of heart disease can be prevented or treated with healthy lifestyle choices and proper medical care.</p>
+                        </div>
+                        
+                        <h3 class="symptom-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Common Symptoms
+                        </h3>
+                        <ul class="symptom-list">
+                            <li>Chest pain, tightness, pressure, and discomfort (angina)</li>
+                            <li>Shortness of breath during activity or at rest</li>
+                            <li>Pain, numbness, weakness, or coldness in limbs if blood vessels are narrowed</li>
+                            <li>Pain in the neck, jaw, throat, upper abdomen, or back</li>
+                            <li>Fluttering in chest, racing heartbeat, or slow heartbeat</li>
+                            <li>Lightheadedness, dizziness, or fainting</li>
+                            <li>Swelling in the legs, ankles, feet, or abdomen</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <a href="/heart" class="btn btn-primary">Check Heart Disease Risk Assessment <i class="fas fa-arrow-right ml-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Liver Disease Card -->
+                <div id="liver" class="disease-card liver" data-aos="fade-up" data-aos-delay="300">
+                    <div class="disease-header">
+                        <h2>
+                            <div class="disease-icon">
+                                <i class="fas fa-procedures"></i>
+                            </div>
+                            Liver Disease
+                        </h2>
+                    </div>
+                    <div class="disease-content">
+                        <div class="disease-image">
+                            <img src="static/img/liver.png" alt="Liver Disease Illustration">
+                        </div>
+                        <div class="disease-description">
+                            <p>Liver disease is any disturbance of liver function that causes illness. The liver is responsible for many critical functions within the body, and should it become diseased or injured, the loss of those functions can cause significant damage to the body. Liver disease is also referred to as hepatic disease.</p>
+                            <p>Liver disease encompasses a wide range of complex conditions that affect this vital organ. The liver performs hundreds of essential functions, including processing nutrients, filtering toxins from the blood, producing proteins for blood clotting, and creating bile for digestion.</p>
+                            <p>Usually, more than 75% or three quarters of liver tissue needs to be affected before a decrease in function occurs, which makes early detection particularly challenging.</p>
+                        </div>
+                        
+                        <h3 class="symptom-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Classic Symptoms
+                        </h3>
+                        <ul class="symptom-list">
+                            <li>Nausea and loss of appetite</li>
+                            <li>Vomiting, especially after meals</li>
+                            <li>Right upper quadrant abdominal pain</li>
+                            <li>Jaundice (yellowing of skin and eyes)</li>
+                            <li>Fatigue and weakness</li>
+                            <li>Easy bruising and bleeding</li>
+                            <li>Swelling in the legs and ankles</li>
+                            <li>Itchy skin and dark urine</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-secondary">Learn More About Liver Disease <i class="fas fa-arrow-right ml-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="quick-nav" data-aos="fade-left">
+                    <h4>Quick Navigation</h4>
+                    <a href="#diabetes" class="quick-nav-item diabetes">
+                        <i class="fas fa-tint"></i> Diabetes
+                    </a>
+                    <a href="#heart" class="quick-nav-item heart">
+                        <i class="fas fa-heartbeat"></i> Heart Disease
+                    </a>
+                    <a href="#liver" class="quick-nav-item liver">
+                        <i class="fas fa-procedures"></i> Liver Disease
+                    </a>
+                    
+                    <div class="mt-4 p-4 bg-light rounded">
+                        <h5><i class="fas fa-info-circle text-primary mr-2"></i> Did You Know?</h5>
+                        <p class="small mb-0">Early detection of risk factors can significantly reduce the chances of developing chronic diseases. Our advanced algorithms analyze your health data to provide personalized risk assessments.</p>
+                    </div>
+                    
+                    <div class="mt-4 p-4 bg-primary text-white rounded">
+                        <h5><i class="fas fa-chart-line mr-2"></i> Risk Assessment</h5>
+                        <p class="small mb-3">Take our comprehensive health assessment to understand your personal risk factors.</p>
+                        <a href="/dashboard" class="btn btn-light btn-sm btn-block">Get Started Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h4>PREDICTIVE HEALTHCARE</h4>
+                <p>Advanced risk assessment tools for medical institutions and healthcare professionals.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p class="mb-0">&copy; 2025 PREDICTIVE HEALTHCARE. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS animation
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease',
+                once: true
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
